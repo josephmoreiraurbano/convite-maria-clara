@@ -294,9 +294,25 @@
     else { criancas = Math.max(0, criancas + delta); document.getElementById('val-criancas').textContent = criancas; }
   }
 
-  function confirmar() {
+  async function confirmar() {
     const nome = document.getElementById('rsvp-nome').value.trim();
     if (!nome) { document.getElementById('rsvp-nome').style.borderColor = '#f472b6'; document.getElementById('rsvp-nome').focus(); return; }
+    
+    const btn = document.querySelector('.confirm-btn');
+    btn.textContent = '⏳ Enviando...';
+    btn.disabled = true;
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycbx6bd1FJI5Z-1QIkn7msxyv1RnOjBa725BS6kPy9hJpnqe5rf-PM8gWj3eeyEvYIuzXjA/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, adultos, criancas })
+      });
+    } catch(e) {
+      console.log('Erro ao enviar:', e);
+    }
+
     document.getElementById('rsvp-form').style.display = 'none';
     const sucesso = document.getElementById('rsvp-success');
     sucesso.style.display = 'block';
